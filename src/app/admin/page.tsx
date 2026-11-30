@@ -132,6 +132,11 @@ export default function AdminPage() {
     setShowExportMenu(false);
   };
 
+  const handleExportVCF = () => {
+    const url = `/api/admin?key=${encodeURIComponent(passkey)}&format=vcf`;
+    window.open(url, '_blank');
+  };
+
   const handleStatusChange = async (id: string, newStatus: 'confirmed' | 'pending_verification' | 'rejected') => {
     try {
       const res = await fetch('/api/admin', {
@@ -336,6 +341,15 @@ export default function AdminPage() {
             >
               <Download className="w-4 h-4" />
               <span>Export Master CSV</span>
+            </button>
+
+            <button
+              onClick={handleExportVCF}
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-green-600 to-emerald-700 text-white text-xs font-bold hover:opacity-95 transition-all shadow-md flex items-center gap-1.5"
+              title="Download all participant numbers as a .VCF phone contacts file to import in 1 click"
+            >
+              <Users className="w-4 h-4" />
+              <span>Download WhatsApp Contacts (.VCF)</span>
             </button>
           </div>
         </div>

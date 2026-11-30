@@ -87,6 +87,42 @@ export async function GET(req: NextRequest) {
     });
   }
 
+  // 1-Click WhatsApp Contacts Import (.VCF File)
+  if (format === 'vcf') {
+    let vcfContent = '';
+    const seenPhones = new Set<string>();
+
+    for (const reg of registrations) {
+      // Leader Contact
+      const leaderPhone = reg.leader?.phone?.trim();
+      if (leaderPhone && !seenPhones.has(leaderPhone)) {
+        seenPhones.add(leaderPhone);
+        const cleanPhone = leaderPhone.replace(/[^0-9+]/g, '');
+        vcfContent += `BEGIN:VCARD\nVERSION:3.0\nFN:ElNino - ${reg.leader.name} (${reg.competitionName})\nTEL;TYPE=CELL,VOICE:${cleanPhone}\nNOTE:Team: ${reg.teamName} | ${reg.leader.college}\nEND:VCARD\n`;
+      }
+
+      // Member Contacts
+      if (Array.isArray(reg.members)) {
+        for (const m of reg.members) {
+          const mPhone = m?.phone?.trim();
+          if (mPhone && !seenPhones.has(mPhone)) {
+            seenPhones.add(mPhone);
+            const cleanPhone = mPhone.replace(/[^0-9+]/g, '');
+            vcfContent += `BEGIN:VCARD\nVERSION:3.0\nFN:ElNino - ${m.name} (${reg.competitionName})\nTEL;TYPE=CELL,VOICE:${cleanPhone}\nNOTE:Team: ${reg.teamName} | ${m.college || reg.leader.college}\nEND:VCARD\n`;
+          }
+        }
+      }
+    }
+
+    return new NextResponse(vcfContent, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/vcard; charset=utf-8',
+        'Content-Disposition': `attachment; filename="el-nino-whatsapp-contacts.vcf"`
+      }
+    });
+  }
+
   const totalFeeCollected = registrations.reduce((acc, r) => acc + (r.fee || 0), 0);
   const totalStudents = registrations.reduce((acc, r) => acc + 1 + (r.members ? r.members.length : 0), 0);
 
