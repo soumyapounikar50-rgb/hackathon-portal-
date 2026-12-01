@@ -19,7 +19,7 @@ export default function CompetitionsSection() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 mb-4">
             <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-            <span>3 Flagship Competitions • 2 & 3 December</span>
+            <span>3 Flagship Competitions • Registrations Extended</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-green-400">Competition</span>
@@ -82,7 +82,7 @@ export default function CompetitionsSection() {
                       <span className={`text-[10px] font-mono uppercase font-bold tracking-widest px-2 py-0.5 rounded ${
                         isDay1 ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20' : 'bg-pink-500/10 text-pink-400 border border-pink-500/20'
                       }`}>
-                        {isDay1 ? 'Day 1 Flagship • 2 Dec' : 'Day 2 Flagship • 3 Dec'}
+                        {isDay1 ? 'Day 1 Flagship' : 'Day 2 Flagship'}
                       </span>
                     </div>
 
@@ -191,7 +191,7 @@ export default function CompetitionsSection() {
                   <div>
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider text-amber-300 bg-amber-500/20 border border-amber-500/40 uppercase mb-1">
                       <Zap className="w-3.5 h-3.5 text-amber-400 fill-current animate-pulse" />
-                      <span>⚡ OUT-OF-THE-BOX SPECIAL FEATURE • CONDUCTED ON BOTH DAYS (2 & 3 DECEMBER)</span>
+                      <span>⚡ OUT-OF-THE-BOX SPECIAL FEATURE • CONDUCTED ON BOTH DAYS</span>
                     </div>
                     <h3 className="text-2xl sm:text-4xl font-extrabold text-white">
                       {outOfTheBoxComp.name}
@@ -213,7 +213,7 @@ export default function CompetitionsSection() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
                 <div className="lg:col-span-2 space-y-4">
                   <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
-                    Unlike the single-day competitions, <strong>Reel Making is an Out-of-the-Box competition conducted across BOTH Day 1 (2 Dec) and Day 2 (3 Dec)</strong>. 
+                    Unlike the single-day competitions, <strong>Reel Making is an Out-of-the-Box competition conducted across BOTH Day 1 and Day 2</strong>. 
                     Creators capture the electric energy, intense hacking rounds, revolutionary idea pitches, and climate conservation themes throughout official event hours.
                   </p>
 
@@ -224,7 +224,7 @@ export default function CompetitionsSection() {
                       <div className="flex items-center justify-between border-b border-cyan-500/20 pb-2">
                         <span className="text-xs font-mono font-bold uppercase text-cyan-300 flex items-center gap-1.5">
                           <Film className="w-3.5 h-3.5 text-cyan-400" />
-                          <span>Day 1 Track (2 Dec)</span>
+                          <span>Day 1 Track</span>
                         </span>
                         <span className="text-[10px] font-mono text-gray-300">Hackathon Day</span>
                       </div>
@@ -241,7 +241,7 @@ export default function CompetitionsSection() {
                       <div className="flex items-center justify-between border-b border-fuchsia-500/20 pb-2">
                         <span className="text-xs font-mono font-bold uppercase text-pink-300 flex items-center gap-1.5">
                           <Video className="w-3.5 h-3.5 text-pink-400" />
-                          <span>Day 2 Track (3 Dec)</span>
+                          <span>Day 2 Track</span>
                         </span>
                         <span className="text-[10px] font-mono text-gray-300">Ideathon & Finale</span>
                       </div>

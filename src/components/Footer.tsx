@@ -77,7 +77,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li><Link href="#coordinators" className="text-emerald-400 hover:text-emerald-300 transition-colors font-medium">📞 Call Coordinators</Link></li>
               <li><Link href="/admin" className="text-gray-300 hover:text-white transition-colors">🛡️ Organizer Admin Dashboard</Link></li>
-              <li><a href="#schedule" className="hover:text-white transition-colors">Event Timeline (2 & 3 Dec)</a></li>
+              <li><a href="#schedule" className="hover:text-white transition-colors">Event Timeline</a></li>
               <li><a href="#register" className="hover:text-white transition-colors">Register for Competitions</a></li>
             </ul>
           </div>
@@ -85,7 +85,7 @@ export default function Footer() {
 
         <div className="mt-12 pt-8 border-t border-emerald-500/15 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
           <p>© {new Date().getFullYear()} {EVENT_CONFIG.name}. Organized by {EVENT_CONFIG.college.name}.</p>
-          <p>Event Dates: <strong className="text-white">{EVENT_CONFIG.dates}</strong></p>
+          <p>Registration Status: <strong className="text-emerald-400">Extended — Open Now</strong></p>
         </div>
       </div>
     </footer>

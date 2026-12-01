@@ -43,7 +43,7 @@ export default function Navbar() {
               Competitions
             </Link>
             <Link href="#schedule" className="hover:text-emerald-400 transition-colors">
-              Timeline (2 & 3 Dec)
+              Timeline
             </Link>
             <Link href="#coordinators" className="hover:text-emerald-400 transition-colors">
               Coordinators

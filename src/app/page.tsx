@@ -70,7 +70,7 @@ export default function Home() {
             </span>
             <span className="text-white font-medium">{EVENT_CONFIG.name}</span>
             <span className="text-emerald-400">•</span>
-            <span className="text-cyan-300 font-mono font-bold">{EVENT_CONFIG.dates}</span>
+            <span className="text-cyan-300 font-mono font-bold">Registrations Extended</span>
             <span className="text-emerald-400">•</span>
             <span className="text-emerald-300 font-mono">Earth & Climate Tech</span>
             <ArrowRight className="w-3.5 h-3.5 text-cyan-400" />
@@ -89,11 +89,11 @@ export default function Home() {
             Harnessing planetary climate energy, environmental conservation, and futuristic technology.
           </p>
 
-          {/* Event Dates & Info Badges */}
+          {/* Event Info Badges */}
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 mt-6 text-xs text-gray-200 font-mono">
             <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-950/40 border border-emerald-500/35 backdrop-blur-md shadow-sm">
               <Calendar className="w-4 h-4 text-emerald-400" />
-              <span>Event Date: <strong>2 & 3 December</strong></span>
+              <span><strong>Registrations Extended</strong> • Dates Announced Soon</span>
             </div>
             <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-950/40 border border-teal-500/35 backdrop-blur-md shadow-sm">
               <MapPin className="w-4 h-4 text-teal-400" />
@@ -167,9 +167,9 @@ export default function Home() {
             <p className="mt-4 text-base sm:text-lg text-gray-300">
               Select your competition (Hackathon, Ideathon, or Reel Making), enter student details, and submit your UPI payment receipt.
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs font-mono font-bold text-rose-300 shadow-lg">
-              <Clock className="w-4 h-4 text-rose-400 animate-pulse" />
-              <span>CLOSING DEADLINE: 1st December at 12:00 PM (Noon) Sharp</span>
+            <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-mono font-bold text-emerald-300 shadow-lg">
+              <Clock className="w-4 h-4 text-emerald-400 animate-pulse" />
+              <span>UPDATE: The registration process has been extended for all participants!</span>
             </div>
           </div>
 

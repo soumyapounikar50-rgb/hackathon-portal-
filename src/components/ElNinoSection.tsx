@@ -159,7 +159,7 @@ export default function ElNinoSection() {
           })}
         </div>
 
-        {/* Bottom Callout: Bring Your Energy on 2 & 3 December */}
+        {/* Bottom Callout */}
         <div className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-black/50 to-teal-950/40 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
@@ -167,7 +167,7 @@ export default function ElNinoSection() {
             </div>
             <div>
               <h4 className="text-sm font-bold text-white">Experience the Energy at El Niño Awareness Program</h4>
-              <p className="text-xs text-gray-300">Hackathon, Ideathon, and Reel Making on 2 & 3 December.</p>
+              <p className="text-xs text-gray-300">Hackathon, Ideathon, and Reel Making — Registrations Extended!</p>
             </div>
           </div>
           <a

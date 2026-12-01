@@ -11,10 +11,10 @@ export default function ScheduleSection() {
             <span>Event Timeline</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Schedule: <span className="text-hologram">2 & 3 December</span>
+            2-Day Event <span className="text-hologram">Schedule</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-gray-300">
-            Day 1 (2 Dec): Hackathon & Reel Making • Day 2 (3 Dec): Ideathon & Reel Making (Screening & Awards).
+            Day 1: Hackathon & Reel Making • Day 2: Ideathon & Reel Making (Screening & Awards). Updated event dates will be announced soon.
           </p>
           <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs font-mono font-bold text-amber-300 shadow-lg">
             <span>⚡ Ideathon Topics: Released 5 Days Before on WhatsApp • Hackathon: At 10 AM Kickoff</span>

@@ -3,7 +3,7 @@ import './globals.css';
 import { EVENT_CONFIG } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: `${EVENT_CONFIG.name} (2 & 3 Dec) — ${EVENT_CONFIG.tagline}`,
+  title: `${EVENT_CONFIG.name} — ${EVENT_CONFIG.tagline}`,
   description: EVENT_CONFIG.description,
   keywords: ['El Niño Awareness Program', 'El Nino Awareness', 'Hackathon', 'Ideathon', 'Reel Making', 'college fest registration', 'TGPCET', 'Vercel'],
   openGraph: {

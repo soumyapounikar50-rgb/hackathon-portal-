@@ -22,29 +22,8 @@ export default function Countdown() {
 
   useEffect(() => {
     setMounted(true);
-    // Target: 2 December 2026 09:00 AM
-    const target = new Date("2026-12-02T09:00:00").getTime();
-
-    const calculateTime = () => {
-      const now = new Date().getTime();
-      const difference = target - now;
-
-      if (difference <= 0) {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0, isExpired: true });
-        return;
-      }
-
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-      setTimeLeft({ days, hours, minutes, seconds, isExpired: false });
-    };
-
-    calculateTime();
-    const interval = setInterval(calculateTime, 1000);
-    return () => clearInterval(interval);
+    // Updated event date will be announced soon
+    setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0, isExpired: false });
   }, []);
 
   if (!mounted) {
@@ -68,7 +47,7 @@ export default function Countdown() {
     <div className="flex flex-col items-center">
       <div className="text-xs uppercase font-mono tracking-wider text-indigo-300 mb-3 flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-        {timeLeft.isExpired ? "Event is LIVE!" : "Countdown to El Niño Awareness Program (2 Dec)"}
+        <span>Registrations Extended • Updated Dates Coming Soon</span>
       </div>
 
       <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg w-full">

@@ -144,7 +144,7 @@ export default function TicketPage() {
                   {EVENT_CONFIG.name}
                 </h3>
                 <span className="text-[10px] font-mono tracking-widest text-emerald-100 uppercase mt-0.5 block">
-                  Official Participant Pass • 2 & 3 Dec
+                  Official Participant Pass
                 </span>
               </div>
             </div>
@@ -274,7 +274,7 @@ export default function TicketPage() {
 
         {/* Card Footer Tear-off simulated line */}
         <div className="bg-[#070b14] px-6 py-3 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-400 font-mono">
-          <span>EL NIÑO AWARENESS PROGRAM // 2 & 3 DEC</span>
+          <span>EL NIÑO AWARENESS PROGRAM // OFFICIAL PASS</span>
           <span className="text-emerald-400 flex items-center gap-1">
             <Sparkles className="w-3 h-3" />
             ADMIT TEAM
@@ -283,7 +283,7 @@ export default function TicketPage() {
       </div>
 
       <p className="mt-6 text-xs text-gray-400 text-center max-w-sm print:hidden">
-        Please present this digital pass or Registration ID at the event registration desk on 2 December.
+        Please present this digital pass or Registration ID at the event registration desk on Day 1.
       </p>
     </div>
   );

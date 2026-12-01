@@ -299,7 +299,7 @@ export default function AdminPage() {
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 uppercase tracking-widest mb-1">
               <Shield className="w-4 h-4" />
-              <span>{EVENT_CONFIG.name} — 2 & 3 December • {EVENT_CONFIG.college.shortName}</span>
+              <span>{EVENT_CONFIG.name} • {EVENT_CONFIG.college.shortName}</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Registrations & Payment Verification
