@@ -17,6 +17,62 @@ export function generateRegistrationId(competitionId: string): string {
   return `ENS-${prefix}-${randomSuffix}`;
 }
 
+function escapeCSV(value: string | number | undefined | null): string {
+  if (value === undefined || value === null) return '""';
+  const stringVal = String(value).replace(/"/g, '""');
+  return `"${stringVal}"`;
+}
+
+/**
+ * Flatten registrations into a per-participant CSV containing Name and either Email or Phone.
+ */
+export function convertParticipantContactsToCSV(
+  registrations: CompetitionRegistration[],
+  field: 'email' | 'phone'
+): string {
+  const fieldLabel = field === 'email' ? 'Email' : 'Phone Number';
+  const headers = ['Name', fieldLabel, 'Competition', 'Team Name', 'Role'];
+  const rows: string[] = [];
+  const seen = new Set<string>();
+
+  const appendRow = (
+    name: string | undefined,
+    value: string | undefined,
+    competitionName: string,
+    teamName: string,
+    role: string
+  ) => {
+    const cleanName = name?.trim() || '';
+    const cleanValue = value?.trim() || '';
+    if (!cleanName && !cleanValue) return;
+
+    const dedupeKey = `${cleanName.toLowerCase()}|${cleanValue.toLowerCase()}|${competitionName.toLowerCase()}`;
+    if (seen.has(dedupeKey)) return;
+    seen.add(dedupeKey);
+
+    rows.push(
+      [
+        escapeCSV(cleanName),
+        escapeCSV(cleanValue),
+        escapeCSV(competitionName),
+        escapeCSV(teamName),
+        escapeCSV(role)
+      ].join(',')
+    );
+  };
+
+  for (const reg of registrations) {
+    appendRow(reg.leader?.name, reg.leader?.[field], reg.competitionName, reg.teamName, 'Leader');
+    if (Array.isArray(reg.members)) {
+      reg.members.forEach((m, idx) => {
+        appendRow(m?.name, m?.[field], reg.competitionName, reg.teamName, `Member #${idx + 2}`);
+      });
+    }
+  }
+
+  return [headers.join(','), ...rows].join('\r\n');
+}
+
 export function convertRegistrationsToCSV(registrations: CompetitionRegistration[]): string {
   const headers = [
     "Registration ID",
@@ -50,12 +106,6 @@ export function convertRegistrationsToCSV(registrations: CompetitionRegistration
     "Status",
     "Registered At"
   ];
-
-  const escapeCSV = (value: string | number | undefined | null) => {
-    if (value === undefined || value === null) return '""';
-    const stringVal = String(value).replace(/"/g, '""');
-    return `"${stringVal}"`;
-  };
 
   const rows = registrations.map(reg => {
     const m1 = reg.members[0];

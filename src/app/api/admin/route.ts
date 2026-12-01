@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAllRegistrations, updateRegistrationStatus, deleteRegistration, saveRegistration, getKVConfig } from '@/lib/storage';
-import { convertRegistrationsToCSV } from '@/lib/utils';
+import { convertRegistrationsToCSV, convertParticipantContactsToCSV } from '@/lib/utils';
 import { timingSafeCompare, checkRateLimit, recordRateLimitAttempt, resetRateLimit } from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
@@ -75,14 +75,21 @@ export async function GET(req: NextRequest) {
     registrations = registrations.filter(r => r.competitionId === compFilter);
   }
 
-  if (format === 'csv') {
+  const csvExporters: Record<string, { suffix: string; generate: () => string }> = {
+    csv: { suffix: '', generate: () => convertRegistrationsToCSV(registrations) },
+    emails_csv: { suffix: '-emails', generate: () => convertParticipantContactsToCSV(registrations, 'email') },
+    phones_csv: { suffix: '-phones', generate: () => convertParticipantContactsToCSV(registrations, 'phone') }
+  };
+
+  if (format && csvExporters[format]) {
     const compSlug = compFilter && compFilter !== 'all' ? compFilter : 'all-competitions';
-    const csvContent = convertRegistrationsToCSV(registrations);
+    const { suffix, generate } = csvExporters[format];
+    const csvContent = generate();
     return new NextResponse(csvContent, {
       status: 200,
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
-        'Content-Disposition': `attachment; filename="el-nino-${compSlug}-${new Date().toISOString().slice(0, 10)}.csv"`
+        'Content-Disposition': `attachment; filename="el-nino-${compSlug}${suffix}-${new Date().toISOString().slice(0, 10)}.csv"`
       }
     });
   }

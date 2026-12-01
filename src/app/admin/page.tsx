@@ -6,7 +6,8 @@ import { EVENT_CONFIG } from '@/lib/config';
 import { 
   Shield, KeyRound, Download, Search, Users, User, 
   ExternalLink, ArrowLeft, RefreshCw, Eye, CheckCircle2, 
-  IndianRupee, Image as ImageIcon, Filter, Share2, ChevronDown, Trash2
+  IndianRupee, Image as ImageIcon, Filter, Share2, ChevronDown, Trash2,
+  Mail, Phone
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -125,9 +126,9 @@ export default function AdminPage() {
     fetchAdminData(passkey);
   };
 
-  const handleExportCSV = (specificComp?: string) => {
+  const handleExportCSV = (specificComp?: string, format: 'csv' | 'emails_csv' | 'phones_csv' = 'csv') => {
     const comp = specificComp !== undefined ? specificComp : competitionFilter;
-    const url = `/api/admin?key=${encodeURIComponent(passkey)}&format=csv${comp !== 'all' ? `&competition=${comp}` : ''}`;
+    const url = `/api/admin?key=${encodeURIComponent(passkey)}&format=${format}${comp !== 'all' ? `&competition=${comp}` : ''}`;
     window.open(url, '_blank');
     setShowExportMenu(false);
   };
@@ -471,6 +472,41 @@ export default function AdminPage() {
               <span className="bg-purple-500/20 px-1.5 py-0.5 rounded text-[10px] font-mono text-purple-300">
                 {metrics?.byCompetition?.['reel-making'] || 0}
               </span>
+            </button>
+          </div>
+        </div>
+
+        {/* SEPARATE CONTACT CSV SHEETS: NAMES + EMAILS & NAMES + PHONE NUMBERS */}
+        <div className="p-4 rounded-2xl glass-panel border border-emerald-500/20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <Users className="w-4 h-4 text-cyan-400" />
+            <div>
+              <p className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+                Individual Contact CSV Exports
+              </p>
+              <p className="text-[11px] text-gray-400">
+                Separate rows for every student (Leader + Teammates){competitionFilter !== 'all' ? ` — Filtered: ${competitionFilter}` : ' — All Competitions'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+            <button
+              onClick={() => handleExportCSV(competitionFilter, 'emails_csv')}
+              className="px-3.5 py-2 rounded-xl bg-sky-950/70 hover:bg-sky-900 border border-sky-500/50 text-sky-200 text-xs font-semibold transition-all flex items-center gap-1.5 shadow-sm"
+              title="Download all participant names and email addresses in CSV format"
+            >
+              <Mail className="w-3.5 h-3.5 text-sky-400" />
+              <span>Names &amp; Emails (.CSV)</span>
+            </button>
+
+            <button
+              onClick={() => handleExportCSV(competitionFilter, 'phones_csv')}
+              className="px-3.5 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900 border border-emerald-500/50 text-emerald-200 text-xs font-semibold transition-all flex items-center gap-1.5 shadow-sm"
+              title="Download all participant names and phone numbers in CSV format"
+            >
+              <Phone className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Names &amp; Phone Numbers (.CSV)</span>
             </button>
           </div>
         </div>
