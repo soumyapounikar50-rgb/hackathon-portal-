@@ -348,7 +348,7 @@ export default function RegistrationForm({ initialCompetition = 'hackathon' }: {
               <div>
                 <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest block font-bold">Host Institution</span>
                 <span className="font-semibold text-white text-xs block leading-tight">{EVENT_CONFIG.college.name}</span>
-                <span className="text-gray-400 text-[10px] block font-mono mt-0.5">{EVENT_CONFIG.name}</span>
+                <span className="text-gray-400 text-[10px] block font-mono mt-0.5">{EVENT_CONFIG.name} • 21 &amp; 22 Dec</span>
               </div>
             </div>
             <div className="text-right shrink-0">
@@ -423,7 +423,7 @@ export default function RegistrationForm({ initialCompetition = 'hackathon' }: {
         <div className="flex items-center gap-2.5 text-emerald-200 font-mono">
           <Clock className="w-4 h-4 text-emerald-400 shrink-0 animate-pulse" />
           <span>
-            📢 <strong>Update:</strong> The registration process has been <span className="text-white font-bold underline decoration-emerald-400">extended</span> for participants! Register your team below.
+            📢 <strong>Event Dates Confirmed:</strong> <span className="text-white font-bold underline decoration-emerald-400">21 &amp; 22 December</span> — Registration is open &amp; extended for participants!
           </span>
         </div>
         <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold shrink-0">
