@@ -22,8 +22,8 @@ export default function Countdown() {
 
   useEffect(() => {
     setMounted(true);
-    // Target: 21 December 2026 09:00 AM IST
-    const target = new Date("2026-12-21T09:00:00+05:30").getTime();
+    // Target: 19 December 2026 09:00 AM IST
+    const target = new Date("2026-12-19T09:00:00+05:30").getTime();
 
     const calculateTime = () => {
       const now = new Date().getTime();
@@ -68,7 +68,7 @@ export default function Countdown() {
     <div className="flex flex-col items-center">
       <div className="text-xs uppercase font-mono tracking-wider text-indigo-300 mb-3 flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-        {timeLeft.isExpired ? "Event is LIVE!" : "Countdown to El Niño Awareness Program (21 Dec)"}
+        {timeLeft.isExpired ? "Event is LIVE!" : "Countdown to El Niño Awareness Program (19 Dec)"}
       </div>
 
       <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg w-full">

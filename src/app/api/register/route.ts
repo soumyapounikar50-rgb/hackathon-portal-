@@ -7,6 +7,7 @@ import {
   sanitizeStudent, isDuplicateTransactionId 
 } from '@/lib/security';
 import { sendRegistrationConfirmationEmail } from '@/lib/mailer';
+import { EVENT_CONFIG } from '@/lib/config';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,6 +58,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: 'Invalid competition selected. Please choose Hackathon, Ideathon, or Reel Making.' },
         { status: 400 }
+      );
+    }
+
+    const selectedCompetition = EVENT_CONFIG.competitions.find(c => c.id === body.competitionId);
+    if (selectedCompetition?.isClosed) {
+      return NextResponse.json(
+        { error: `${selectedCompetition.name} registrations are now closed. Registrations remain open for Ideathon and Reel Making.` },
+        { status: 403 }
       );
     }
 

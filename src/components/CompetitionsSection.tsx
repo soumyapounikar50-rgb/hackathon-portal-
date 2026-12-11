@@ -19,25 +19,25 @@ export default function CompetitionsSection() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 mb-4">
             <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-            <span>3 Flagship Competitions • 21 &amp; 22 December</span>
+            <span>3 Flagship Competitions • 19 December</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-green-400">Competition</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-gray-400">
-            Compete across our flagship arenas at <strong className="text-white">{EVENT_CONFIG.name}</strong>. Day 1 is dedicated to the Hackathon, Day 2 hosts the Ideathon, and Reel Making runs Out-of-the-Box across both days!
+            Compete across our flagship arenas at <strong className="text-white">{EVENT_CONFIG.name}</strong> on <strong className="text-emerald-300">19 December</strong>! (Hackathon registrations are now closed — Ideathon &amp; Reel Making are open!)
           </p>
           <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs font-mono font-bold text-amber-300 shadow-lg">
             <span>⚡ Ideathon Topics: Released 5 Days Before on WhatsApp • Hackathon: At 10 AM Kickoff</span>
           </div>
         </div>
 
-        {/* 1. DAILY FLAGSHIP COMPETITIONS: HACKATHON (DAY 1) & IDEATHON (DAY 2) */}
+        {/* 1. DAILY FLAGSHIP COMPETITIONS: HACKATHON & IDEATHON */}
         <div className="mb-10">
           <div className="flex items-center gap-2 mb-6">
             <div className="h-4 w-1 rounded-full bg-emerald-400" />
             <h3 className="text-sm font-mono uppercase tracking-widest text-emerald-300 font-bold">
-              Daily Flagship Events (Day 1 & Day 2)
+              Main Arena Events (19 December)
             </h3>
           </div>
 
@@ -69,7 +69,9 @@ export default function CompetitionsSection() {
                           {comp.feeLabel}
                         </span>
                         <span className={`text-[11px] uppercase font-mono font-bold tracking-wider px-3 py-1 rounded-full inline-block mt-1 ${
-                          isDay1 
+                          comp.isClosed
+                            ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm'
+                            : isDay1 
                             ? 'bg-blue-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm' 
                             : 'bg-purple-500/20 text-pink-300 border border-pink-500/40 shadow-sm'
                         }`}>
@@ -80,9 +82,13 @@ export default function CompetitionsSection() {
 
                     <div className="flex items-center gap-2 mb-1">
                       <span className={`text-[10px] font-mono uppercase font-bold tracking-widest px-2 py-0.5 rounded ${
-                        isDay1 ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20' : 'bg-pink-500/10 text-pink-400 border border-pink-500/20'
+                        comp.isClosed
+                          ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
+                          : isDay1
+                          ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
+                          : 'bg-pink-500/10 text-pink-400 border border-pink-500/20'
                       }`}>
-                        {isDay1 ? 'Day 1 Flagship • 21 Dec' : 'Day 2 Flagship • 22 Dec'}
+                        {comp.isClosed ? '19 Dec • Registrations Closed' : '19 Dec • Registrations Open'}
                       </span>
                     </div>
 
@@ -156,13 +162,19 @@ export default function CompetitionsSection() {
                       Team: {comp.minMembers === comp.maxMembers ? `${comp.minMembers} Members` : `${comp.minMembers}-${comp.maxMembers} Members`}
                     </span>
 
-                    <a
-                      href="#register"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-black bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 hover:opacity-95 transition-all shadow-md font-mono"
-                    >
-                      <span>Register for {comp.name}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
+                    {comp.isClosed ? (
+                      <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-rose-300 bg-rose-950/60 border border-rose-500/40 font-mono cursor-not-allowed">
+                        <span>Registrations Closed</span>
+                      </span>
+                    ) : (
+                      <a
+                        href="#register"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-black bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 hover:opacity-95 transition-all shadow-md font-mono"
+                      >
+                        <span>Register for {comp.name}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
               );
@@ -191,7 +203,7 @@ export default function CompetitionsSection() {
                   <div>
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider text-amber-300 bg-amber-500/20 border border-amber-500/40 uppercase mb-1">
                       <Zap className="w-3.5 h-3.5 text-amber-400 fill-current animate-pulse" />
-                      <span>⚡ OUT-OF-THE-BOX SPECIAL FEATURE • CONDUCTED ON BOTH DAYS (21 &amp; 22 DECEMBER)</span>
+                      <span>⚡ OUT-OF-THE-BOX SPECIAL FEATURE • 19 DECEMBER</span>
                     </div>
                     <h3 className="text-2xl sm:text-4xl font-extrabold text-white">
                       {outOfTheBoxComp.name}
@@ -213,37 +225,37 @@ export default function CompetitionsSection() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
                 <div className="lg:col-span-2 space-y-4">
                   <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
-                    Unlike the single-day competitions, <strong>Reel Making is an Out-of-the-Box competition conducted across BOTH Day 1 (21 Dec) and Day 2 (22 Dec)</strong>. 
-                    Creators capture the electric energy, intense hacking rounds, revolutionary idea pitches, and climate conservation themes throughout official event hours.
+                    Unlike other competitions, <strong>Reel Making is an Out-of-the-Box competition conducted on 19 December throughout official event hours</strong>. 
+                    Creators capture the electric energy, intense hacking rounds, revolutionary idea pitches, and climate conservation themes throughout the fest.
                   </p>
 
-                  {/* Dual Days Track Breakdown Box */}
+                  {/* Track Breakdown Box */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    {/* Day 1 Track */}
+                    {/* Morning Shoot Track */}
                     <div className="p-4 rounded-2xl bg-black/60 border border-cyan-500/30 space-y-2">
                       <div className="flex items-center justify-between border-b border-cyan-500/20 pb-2">
                         <span className="text-xs font-mono font-bold uppercase text-cyan-300 flex items-center gap-1.5">
                           <Film className="w-3.5 h-3.5 text-cyan-400" />
-                          <span>Day 1 Track (21 Dec)</span>
+                          <span>Live Shoot Track (19 Dec)</span>
                         </span>
-                        <span className="text-[10px] font-mono text-gray-300">Hackathon Day</span>
+                        <span className="text-[10px] font-mono text-gray-300">Event Hours</span>
                       </div>
                       <ul className="text-xs text-gray-300 space-y-1">
                         <li>• <strong>Reporting:</strong> 9:00 AM - 9:30 AM</li>
                         <li>• <strong>Shoot Starts:</strong> 10:00 AM Sharp</li>
-                        <li>• <strong>Focus:</strong> Hackathon behind-the-scenes, student builds & El Niño themes</li>
+                        <li>• <strong>Focus:</strong> Hackathon &amp; Ideathon highlights + El Niño themes</li>
                         <li>• <strong>Coverage:</strong> Real-time capture in event hours</li>
                       </ul>
                     </div>
 
-                    {/* Day 2 Track */}
+                    {/* Editing & Screening Track */}
                     <div className="p-4 rounded-2xl bg-black/60 border border-fuchsia-500/30 space-y-2">
                       <div className="flex items-center justify-between border-b border-fuchsia-500/20 pb-2">
                         <span className="text-xs font-mono font-bold uppercase text-pink-300 flex items-center gap-1.5">
                           <Video className="w-3.5 h-3.5 text-pink-400" />
-                          <span>Day 2 Track (22 Dec)</span>
+                          <span>Screening Track (19 Dec)</span>
                         </span>
-                        <span className="text-[10px] font-mono text-gray-300">Ideathon & Finale</span>
+                        <span className="text-[10px] font-mono text-gray-300">Grand Finale</span>
                       </div>
                       <ul className="text-xs text-gray-300 space-y-1">
                         <li>• <strong>Reporting:</strong> 9:00 AM - 9:30 AM</li>

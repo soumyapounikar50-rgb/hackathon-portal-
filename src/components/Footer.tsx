@@ -77,7 +77,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li><Link href="#coordinators" className="text-emerald-400 hover:text-emerald-300 transition-colors font-medium">📞 Call Coordinators</Link></li>
               <li><Link href="/admin" className="text-gray-300 hover:text-white transition-colors">🛡️ Organizer Admin Dashboard</Link></li>
-              <li><a href="#schedule" className="hover:text-white transition-colors">Event Timeline (21 &amp; 22 Dec)</a></li>
+              <li><a href="#schedule" className="hover:text-white transition-colors">Event Timeline (19 Dec)</a></li>
               <li><a href="#register" className="hover:text-white transition-colors">Register for Competitions</a></li>
             </ul>
           </div>

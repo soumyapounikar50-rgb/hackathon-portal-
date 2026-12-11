@@ -93,7 +93,7 @@ export default function Home() {
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 mt-6 text-xs text-gray-200 font-mono">
             <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-950/40 border border-emerald-500/35 backdrop-blur-md shadow-sm">
               <Calendar className="w-4 h-4 text-emerald-400" />
-              <span>Event Date: <strong>21 &amp; 22 December</strong></span>
+              <span>Event Date: <strong>19 December</strong></span>
             </div>
             <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-950/40 border border-teal-500/35 backdrop-blur-md shadow-sm">
               <MapPin className="w-4 h-4 text-teal-400" />
@@ -117,7 +117,7 @@ export default function Home() {
                 <span className="hud-corner-br" />
                 <span className="text-xs font-mono font-bold text-cyan-300 block">{c.feeLabel}</span>
                 <span className="font-bold text-sm text-white group-hover:text-emerald-300 block mt-1">{c.name}</span>
-                <span className="text-[10px] text-gray-400 block mt-0.5">{c.badge}</span>
+                <span className={`text-[10px] block mt-0.5 font-mono ${c.isClosed ? 'text-rose-400 font-semibold' : 'text-gray-400'}`}>{c.badge}</span>
               </a>
             ))}
           </div>
@@ -169,7 +169,7 @@ export default function Home() {
             </p>
             <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-mono font-bold text-emerald-300 shadow-lg">
               <Clock className="w-4 h-4 text-emerald-400 animate-pulse" />
-              <span>EVENT DATES: 21 &amp; 22 December • Registrations Open &amp; Extended!</span>
+              <span>EVENT DATE: 19 December • Ideathon &amp; Reel Making Open! (Hackathon Closed)</span>
             </div>
           </div>
 

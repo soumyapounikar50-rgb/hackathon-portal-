@@ -52,4 +52,5 @@ export interface CompetitionInfo {
   };
   importantNotes?: string[];
   isOutOfTheBox?: boolean;
+  isClosed?: boolean;
 }
