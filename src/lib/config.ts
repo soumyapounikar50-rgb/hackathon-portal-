@@ -13,7 +13,7 @@ export const EVENT_CONFIG = {
     logo: "/college-logo.png"
   },
   location: "Tulsiramji Gaikwad-Patil College of Engineering & Technology (TGPCET), Nagpur",
-  description: "Welcome to El Niño Awareness Program — the premier inter-college tech & creativity fest on 19 December organized by Tulsiramji Gaikwad-Patil College of Engineering & Technology (TGPCET). Featuring 3 flagship competitions: Hackathon (Registrations Closed), Ideathon (Open), and Reel Making (Out of the Box • Open).",
+  description: "Welcome to El Niño Awareness Program — the premier inter-college tech & creativity fest on 19 December organized by Tulsiramji Gaikwad-Patil College of Engineering & Technology (TGPCET). Featuring 3 flagship competitions: Hackathon, Ideathon, and Reel Making (Out of the Box).",
   upiDetails: {
     upiId: "boim-875651790461@boi",
     payeeName: "R AND D CONSULTANCY",
@@ -57,15 +57,15 @@ export const EVENT_CONFIG = {
     {
       id: "hackathon",
       name: "Hackathon",
-      tagline: "19 Dec • Registrations Closed • 2-4 Members",
+      tagline: "19 Dec • Statement at 10 AM Sharp • 2-4 Members",
       fee: 300,
       feeLabel: "₹300 / team",
       minMembers: 2,
       maxMembers: 4,
       icon: "Terminal",
       accentColor: "from-blue-600 via-teal-500 to-indigo-600",
-      badge: "19 Dec • Closed",
-      isClosed: true,
+      badge: "19 Dec • Open",
+      isClosed: false,
       timingDetails: {
         reporting: "9:00 AM to 9:30 AM",
         startsAt: "10:00 AM Sharp (Statement Released)",
@@ -80,7 +80,7 @@ export const EVENT_CONFIG = {
         "Refreshment will be provided on the venue by the staff of the event"
       ],
       rules: [
-        "Event Date: 19th of December (Registrations Closed)",
+        "Event Date: 19th of December",
         "Reporting Time: 9:00 AM to 9:30 AM",
         "Hackathon statement released at 10:00 AM sharp | Starts at 10:00 AM",
         "Judges round on desk: 3:30 PM | Evaluation at 4:00 PM",
@@ -201,7 +201,7 @@ export const EVENT_CONFIG = {
   faqs: [
     {
       q: "What is the schedule and requirements for Hackathon (19 Dec)?",
-      a: "Hackathon registrations are now closed. For already registered teams, Reporting Time is 9:00 AM to 9:30 AM on 19 December. The Hackathon problem statement is released at 10:00 AM sharp and hackathon starts at 10:00 AM. Judges desk review is at 3:30 PM, Evaluation at 4:00 PM, followed by Prize Distribution and departure till 5:00 to 5:30 PM. Participants must carry their own things (Laptop, Mouse, Extension, etc.), prepare a 7-8 slide PPT prototype summary, have their GitHub account ready, and refreshments will be provided on the venue by the event staff."
+      a: "Reporting Time is 9:00 AM to 9:30 AM on 19 December. The Hackathon problem statement is released at 10:00 AM sharp and hackathon starts at 10:00 AM. Judges desk review is at 3:30 PM, Evaluation at 4:00 PM, followed by Prize Distribution and departure till 5:00 to 5:30 PM. Participants must carry their own things (Laptop, Mouse, Extension, etc.), prepare a 7-8 slide PPT prototype summary, have their GitHub account ready, and refreshments will be provided on the venue by the event staff."
     },
     {
       q: "What is the schedule for Ideathon (19 Dec)?",
@@ -212,12 +212,12 @@ export const EVENT_CONFIG = {
       a: "Reel Making is an Out-of-the-Box competition conducted on 19 December during official event hours! Reporting Time is 9:00 AM to 9:30 AM. Participants cover the live events in real-time, create Event Awareness and El:Nino Awareness reels, and must carry their own laptops and cameras for shooting and editing. Grand screening and voting take place at 2:00 PM."
     },
     {
-      q: "Which competitions are still open for registration?",
-      a: "Hackathon registrations are now closed, while registrations for Ideathon and Reel Making remain open for the event on 19 December!"
+      q: "Which competitions are open for registration?",
+      a: "Registrations are open for all 3 competitions — Hackathon, Ideathon, and Reel Making — for the event on 19 December!"
     },
     {
       q: "Is registration still open for participants?",
-      a: "Yes! Registrations for Ideathon and Reel Making remain open for the event on 19 December (Hackathon registrations are now closed). Register your team online now to secure your spot."
+      a: "Yes! Registrations are open for Hackathon, Ideathon, and Reel Making for the event on 19 December. Register your team online now to secure your spot."
     },
     {
       q: "Are problem statements provided in advance?",

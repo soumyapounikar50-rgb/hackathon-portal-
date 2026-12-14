@@ -25,7 +25,7 @@ export default function CompetitionsSection() {
             Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-green-400">Competition</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-gray-400">
-            Compete across our flagship arenas at <strong className="text-white">{EVENT_CONFIG.name}</strong> on <strong className="text-emerald-300">19 December</strong>! (Hackathon registrations are now closed — Ideathon &amp; Reel Making are open!)
+            Compete across our flagship arenas at <strong className="text-white">{EVENT_CONFIG.name}</strong> on <strong className="text-emerald-300">19 December</strong>! Registrations are open for Hackathon, Ideathon, and Reel Making.
           </p>
           <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs font-mono font-bold text-amber-300 shadow-lg">
             <span>⚡ Ideathon Topics: Released 5 Days Before on WhatsApp • Hackathon: At 10 AM Kickoff</span>

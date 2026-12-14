@@ -19,13 +19,13 @@ const COMPETITION_ICONS: Record<string, any> = {
   Atom
 };
 
-export default function RegistrationForm({ initialCompetition = 'ideathon' }: { initialCompetition?: CompetitionId }) {
+export default function RegistrationForm({ initialCompetition = 'hackathon' }: { initialCompetition?: CompetitionId }) {
   const competitions = EVENT_CONFIG.competitions;
   const requestedComp = competitions.find(c => c.id === initialCompetition);
   const firstOpenComp = competitions.find(c => !c.isClosed);
   const safeInitial: CompetitionId = requestedComp && !requestedComp.isClosed
     ? requestedComp.id
-    : (firstOpenComp?.id || 'ideathon');
+    : (firstOpenComp?.id || 'hackathon');
   const [selectedCompId, setSelectedCompId] = useState<CompetitionId>(safeInitial);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -432,7 +432,7 @@ export default function RegistrationForm({ initialCompetition = 'ideathon' }: { 
         <div className="flex items-center gap-2.5 text-emerald-200 font-mono">
           <Clock className="w-4 h-4 text-emerald-400 shrink-0 animate-pulse" />
           <span>
-            📢 <strong>Event Date Updated:</strong> <span className="text-white font-bold underline decoration-emerald-400">19 December</span> — Ideathon &amp; Reel Making Open! <span className="text-rose-300 font-semibold">(Hackathon Closed)</span>
+            📢 <strong>Registrations Open:</strong> <span className="text-white font-bold underline decoration-emerald-400">19 December</span> — Hackathon, Ideathon &amp; Reel Making are all open!
           </span>
         </div>
         <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold shrink-0">
