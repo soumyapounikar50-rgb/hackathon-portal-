@@ -25,7 +25,7 @@ export default function CompetitionsSection() {
             Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-green-400">Competition</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-gray-400">
-            Compete across our flagship arenas at <strong className="text-white">{EVENT_CONFIG.name}</strong> on <strong className="text-emerald-300">19 December</strong>! Registrations are open for Hackathon, Ideathon, and Reel Making.
+            Compete across our flagship arenas at <strong className="text-white">{EVENT_CONFIG.name}</strong> on <strong className="text-emerald-300">19 December</strong>! (Hackathon seats are full &amp; closed — Ideathon &amp; Reel Making remain open!)
           </p>
           <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs font-mono font-bold text-amber-300 shadow-lg">
             <span>⚡ Ideathon Topics: Released 5 Days Before on WhatsApp • Hackathon: At 10 AM Kickoff</span>
@@ -88,7 +88,7 @@ export default function CompetitionsSection() {
                           ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
                           : 'bg-pink-500/10 text-pink-400 border border-pink-500/20'
                       }`}>
-                        {comp.isClosed ? '19 Dec • Registrations Closed' : '19 Dec • Registrations Open'}
+                        {comp.isClosed ? '19 Dec • Seats Full (Closed)' : '19 Dec • Registrations Open'}
                       </span>
                     </div>
 
@@ -164,7 +164,7 @@ export default function CompetitionsSection() {
 
                     {comp.isClosed ? (
                       <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-rose-300 bg-rose-950/60 border border-rose-500/40 font-mono cursor-not-allowed">
-                        <span>Registrations Closed</span>
+                        <span>Seats Full • Closed</span>
                       </span>
                     ) : (
                       <a

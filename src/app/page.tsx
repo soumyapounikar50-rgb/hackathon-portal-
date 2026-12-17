@@ -169,7 +169,7 @@ export default function Home() {
             </p>
             <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-mono font-bold text-emerald-300 shadow-lg">
               <Clock className="w-4 h-4 text-emerald-400 animate-pulse" />
-              <span>EVENT DATE: 19 December • All Competitions Open (Hackathon, Ideathon &amp; Reel Making)!</span>
+              <span>EVENT DATE: 19 December • Ideathon &amp; Reel Making Open! (Hackathon Seats Full)</span>
             </div>
           </div>
 
