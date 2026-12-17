@@ -15,10 +15,10 @@ export const EVENT_CONFIG = {
   location: "Tulsiramji Gaikwad-Patil College of Engineering & Technology (TGPCET), Nagpur",
   description: "Welcome to El Niño Awareness Program — the premier inter-college tech & creativity fest on 19 December organized by Tulsiramji Gaikwad-Patil College of Engineering & Technology (TGPCET). Featuring 3 flagship competitions: Hackathon, Ideathon, and Reel Making (Out of the Box).",
   upiDetails: {
-    upiId: "boim-875651790461@boi",
-    payeeName: "R AND D CONSULTANCY",
-    bankName: "Bank of India",
-    phone: "+91 95185 62840",
+    upiId: "soumyapounikar50@oksbi",
+    payeeName: "Soumya Pounikar",
+    bankName: "SBI (Google Pay UPI)",
+    phone: "+91 93564 06119",
     note: "Please mention Team Name in UPI payment note"
   },
   coordinators: [

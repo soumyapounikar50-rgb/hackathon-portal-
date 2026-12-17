@@ -827,14 +827,12 @@ export default function RegistrationForm({ initialCompetition = 'hackathon' }: {
               >
                 <img
                   src="/qr-code.png"
-                  alt="UPI Payment QR Code - Bank of India (R AND D CONSULTANCY)"
+                  alt="UPI Payment QR Code - Soumya Pounikar (soumyapounikar50@oksbi)"
                   className="w-full h-full object-contain group-hover:scale-105 transition-transform"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     if (target.src.endsWith('/qr-code.png')) {
                       target.src = '/qr-code.jpg';
-                    } else if (target.src.endsWith('/qr-code.jpg')) {
-                      target.src = '/qr-code.svg';
                     } else {
                       target.style.display = 'none';
                       const fallback = target.nextElementSibling as HTMLElement;
@@ -851,7 +849,7 @@ export default function RegistrationForm({ initialCompetition = 'hackathon' }: {
                 </div>
               </div>
               <div className="text-xs space-y-1.5 w-full">
-                <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest block font-bold">Official Bank of India UPI QR</span>
+                <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest block font-bold">Official UPI Payment QR</span>
                 <span className="text-white block font-semibold text-xs tracking-wide">{EVENT_CONFIG.upiDetails.payeeName}</span>
                 {EVENT_CONFIG.upiDetails.upiId && (
                   <div className="flex items-center gap-1.5">
@@ -869,7 +867,7 @@ export default function RegistrationForm({ initialCompetition = 'hackathon' }: {
                     </span>
                   </div>
                 )}
-                <span className="text-gray-400 text-[10px] block font-mono">GPay • PhonePe • Paytm • BHIM • BOI</span>
+                <span className="text-gray-400 text-[10px] block font-mono">GPay • PhonePe • Paytm • BHIM • Any UPI App</span>
                 <button
                   type="button"
                   onClick={() => setShowQrModal(true)}
@@ -903,7 +901,7 @@ export default function RegistrationForm({ initialCompetition = 'hackathon' }: {
 
                   {/* Header */}
                   <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest block mb-1">
-                    Official Bank of India UPI QR
+                    Official UPI Payment QR
                   </span>
                   <h3 className="text-sm font-bold text-white mb-4">
                     {EVENT_CONFIG.upiDetails.payeeName}
@@ -913,7 +911,7 @@ export default function RegistrationForm({ initialCompetition = 'hackathon' }: {
                   <div className="w-64 h-64 sm:w-72 sm:h-72 bg-white rounded-2xl p-4 shadow-2xl flex items-center justify-center border-4 border-emerald-500/40">
                     <img
                       src="/qr-code.png"
-                      alt="Bank of India UPI Payment QR Code"
+                      alt="UPI Payment QR Code - Soumya Pounikar"
                       className="w-full h-full object-contain"
                     />
                   </div>
