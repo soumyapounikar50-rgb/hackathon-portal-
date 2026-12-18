@@ -215,7 +215,12 @@ export default function RegistrationForm({ initialCompetition = 'hackathon' }: {
     setErrorMsg(null);
 
     if (compInfo.isClosed) {
-      setErrorMsg(`${compInfo.name} registrations are now closed. Please select Ideathon or Reel Making to register.`);
+      const openComps = competitions.filter(c => !c.isClosed).map(c => c.name);
+      setErrorMsg(
+        openComps.length > 0
+          ? `${compInfo.name} registrations are now closed. Please select ${openComps.join(' or ')} to register.`
+          : `Registrations for all competitions are now closed.`
+      );
       return;
     }
 
@@ -428,17 +433,31 @@ export default function RegistrationForm({ initialCompetition = 'hackathon' }: {
       <span className="hud-corner-br" />
 
       {/* EVENT DATE & REGISTRATION STATUS BANNER */}
-      <div className="mb-8 p-3.5 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-black/50 to-cyan-950/60 border border-emerald-500/40 flex items-center justify-between flex-wrap gap-2 text-xs shadow-lg">
-        <div className="flex items-center gap-2.5 text-emerald-200 font-mono">
-          <Clock className="w-4 h-4 text-emerald-400 shrink-0 animate-pulse" />
-          <span>
-            📢 <strong>Registrations Open:</strong> <span className="text-white font-bold underline decoration-emerald-400">19 December</span> — Hackathon, Ideathon &amp; Reel Making are all open!
+      {competitions.every(c => c.isClosed) ? (
+        <div className="mb-8 p-3.5 rounded-2xl bg-gradient-to-r from-rose-950/70 via-black/60 to-rose-950/70 border border-rose-500/50 flex items-center justify-between flex-wrap gap-2 text-xs shadow-lg">
+          <div className="flex items-center gap-2.5 text-rose-200 font-mono">
+            <Clock className="w-4 h-4 text-rose-400 shrink-0" />
+            <span>
+              🔒 <strong>Registrations Closed:</strong> Online registrations for all competitions (<span className="text-white font-bold">Hackathon, Ideathon &amp; Reel Making</span>) are now closed.
+            </span>
+          </div>
+          <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold shrink-0">
+            Closed
           </span>
         </div>
-        <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold shrink-0">
-          Open Now
-        </span>
-      </div>
+      ) : (
+        <div className="mb-8 p-3.5 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-black/50 to-cyan-950/60 border border-emerald-500/40 flex items-center justify-between flex-wrap gap-2 text-xs shadow-lg">
+          <div className="flex items-center gap-2.5 text-emerald-200 font-mono">
+            <Clock className="w-4 h-4 text-emerald-400 shrink-0 animate-pulse" />
+            <span>
+              📢 <strong>Registrations Open:</strong> <span className="text-white font-bold underline decoration-emerald-400">19 December</span> — Hackathon, Ideathon &amp; Reel Making are all open!
+            </span>
+          </div>
+          <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold shrink-0">
+            Open Now
+          </span>
+        </div>
+      )}
 
       {/* COMPETITIONS SELECTOR TABS (3 REGISTERABLE COMPETITIONS) */}
       <div className="mb-8">
@@ -496,23 +515,29 @@ export default function RegistrationForm({ initialCompetition = 'hackathon' }: {
         {compInfo.isClosed && (
           <div className="mt-4 p-5 rounded-2xl bg-rose-950/60 border border-rose-500/50 text-center space-y-3">
             <p className="text-sm font-bold text-rose-200">
-              {compInfo.name} Registrations Are Now Closed
+              {competitions.every(c => c.isClosed)
+                ? 'All Event Registrations Are Now Closed'
+                : `${compInfo.name} Registrations Are Now Closed`}
             </p>
             <p className="text-xs text-gray-300">
-              Hackathon slots are closed. Registrations remain open for <strong>Ideathon</strong> and <strong>Reel Making Competition</strong> on <strong>19 December</strong>!
+              {competitions.every(c => c.isClosed)
+                ? 'Online registrations for Hackathon, Ideathon, and Reel Making Competition are closed. Already-registered teams can contact our student coordinators below for queries.'
+                : `${compInfo.name} slots are closed. Registrations remain open for other competitions on 19 December!`}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-              {competitions.filter(c => !c.isClosed).map(openComp => (
-                <button
-                  key={openComp.id}
-                  type="button"
-                  onClick={() => handleSelectCompetition(openComp.id)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-black bg-gradient-to-r from-emerald-400 to-cyan-400 hover:opacity-90 transition-all shadow-md"
-                >
-                  Register for {openComp.name} ({openComp.feeLabel}) →
-                </button>
-              ))}
-            </div>
+            {competitions.some(c => !c.isClosed) && (
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                {competitions.filter(c => !c.isClosed).map(openComp => (
+                  <button
+                    key={openComp.id}
+                    type="button"
+                    onClick={() => handleSelectCompetition(openComp.id)}
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-black bg-gradient-to-r from-emerald-400 to-cyan-400 hover:opacity-90 transition-all shadow-md"
+                  >
+                    Register for {openComp.name} ({openComp.feeLabel}) →
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -1085,7 +1110,7 @@ export default function RegistrationForm({ initialCompetition = 'hackathon' }: {
             className="w-full py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-brand-600 via-indigo-600 to-brand-purple hover:opacity-95 shadow-xl shadow-indigo-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {compInfo.isClosed ? (
-              <span>{compInfo.name} Registrations Closed — Select Ideathon or Reel Making</span>
+              <span>{compInfo.name} Registrations Closed</span>
             ) : compressingImage ? (
               <>
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

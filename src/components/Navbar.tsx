@@ -61,10 +61,9 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-4">
             <Link
               href="#register"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-black bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500 hover:opacity-95 shadow-lg shadow-emerald-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-rose-200 bg-rose-950/70 border border-rose-500/40 hover:bg-rose-900/60 shadow-lg transition-all"
             >
-              <span>Register Now</span>
-              <ArrowRight className="w-4 h-4 text-black" />
+              <span>Registrations Closed</span>
             </Link>
           </div>
 
@@ -148,10 +147,9 @@ export default function Navbar() {
             <Link
               href="#register"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-center text-sm font-bold text-black bg-gradient-to-r from-emerald-400 to-teal-400 shadow-md"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-center text-sm font-bold text-rose-200 bg-rose-950/70 border border-rose-500/40 shadow-md"
             >
-              <span>Register Now</span>
-              <ArrowRight className="w-4 h-4 text-black" />
+              <span>Registrations Closed</span>
             </Link>
           </div>
         </div>

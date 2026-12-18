@@ -63,8 +63,12 @@ export async function POST(req: NextRequest) {
 
     const selectedCompetition = EVENT_CONFIG.competitions.find(c => c.id === body.competitionId);
     if (selectedCompetition?.isClosed) {
+      const openComps = EVENT_CONFIG.competitions.filter(c => !c.isClosed).map(c => c.name);
+      const errorMsg = openComps.length > 0
+        ? `${selectedCompetition.name} registrations are now closed. Registrations remain open for ${openComps.join(' and ')}.`
+        : `All registrations for ${EVENT_CONFIG.name} (Hackathon, Ideathon, and Reel Making) are now closed.`;
       return NextResponse.json(
-        { error: `${selectedCompetition.name} registrations are now closed. Registrations remain open for Ideathon and Reel Making.` },
+        { error: errorMsg },
         { status: 403 }
       );
     }

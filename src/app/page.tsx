@@ -126,10 +126,10 @@ export default function Home() {
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="#register"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-bold text-black bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 hover:scale-105 active:scale-95 shadow-xl shadow-emerald-500/30 transition-all flex items-center justify-center gap-2 glow-hologram"
+              className="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-bold text-rose-100 bg-rose-950/70 hover:bg-rose-900/70 border border-rose-500/50 shadow-xl shadow-rose-950/30 transition-all flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-5 h-5 text-black" />
-              <span>Register Your Team</span>
+              <Sparkles className="w-5 h-5 text-rose-400" />
+              <span>Registrations Closed</span>
               <ArrowRight className="w-5 h-5" />
             </Link>
 
@@ -157,19 +157,19 @@ export default function Home() {
       <section id="register" className="py-24 relative overflow-hidden bg-gradient-to-b from-transparent via-emerald-950/20 to-transparent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-rose-300 bg-rose-500/15 border border-rose-500/30 mb-4">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Online Registration & UPI Payment</span>
+              <span>Registration Status • 19 December</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              Register for <span className="text-elnino-gradient">{EVENT_CONFIG.name}</span>
+              Registrations for <span className="text-elnino-gradient">{EVENT_CONFIG.name}</span>
             </h2>
             <p className="mt-4 text-base sm:text-lg text-gray-300">
-              Select your competition (Hackathon, Ideathon, or Reel Making), enter student details, and submit your UPI payment receipt.
+              Online registrations for all competitions (Hackathon, Ideathon, and Reel Making) are now closed. Already-registered teams can check event guidelines below.
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-mono font-bold text-emerald-300 shadow-lg">
-              <Clock className="w-4 h-4 text-emerald-400 animate-pulse" />
-              <span>EVENT DATE: 19 December • All Competitions Open (Hackathon, Ideathon &amp; Reel Making)!</span>
+            <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs font-mono font-bold text-rose-300 shadow-lg">
+              <Clock className="w-4 h-4 text-rose-400" />
+              <span>EVENT DATE: 19 December • All Registrations Closed</span>
             </div>
           </div>
 

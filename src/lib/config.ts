@@ -13,7 +13,7 @@ export const EVENT_CONFIG = {
     logo: "/college-logo.png"
   },
   location: "Tulsiramji Gaikwad-Patil College of Engineering & Technology (TGPCET), Nagpur",
-  description: "Welcome to El Niño Awareness Program — the premier inter-college tech & creativity fest on 19 December organized by Tulsiramji Gaikwad-Patil College of Engineering & Technology (TGPCET). Featuring 3 flagship competitions: Hackathon, Ideathon, and Reel Making (Out of the Box).",
+  description: "Welcome to El Niño Awareness Program — the premier inter-college tech & creativity fest on 19 December organized by Tulsiramji Gaikwad-Patil College of Engineering & Technology (TGPCET). Online registrations for all 3 competitions (Hackathon, Ideathon, and Reel Making) are now closed.",
   upiDetails: {
     upiId: "soumyapounikar50@oksbi",
     payeeName: "Soumya Pounikar",
@@ -64,8 +64,8 @@ export const EVENT_CONFIG = {
       maxMembers: 4,
       icon: "Terminal",
       accentColor: "from-blue-600 via-teal-500 to-indigo-600",
-      badge: "19 Dec • Open",
-      isClosed: false,
+      badge: "19 Dec • Closed",
+      isClosed: true,
       timingDetails: {
         reporting: "9:00 AM to 9:30 AM",
         startsAt: "10:00 AM Sharp (Statement Released)",
@@ -104,7 +104,8 @@ export const EVENT_CONFIG = {
       maxMembers: 3,
       icon: "Lightbulb",
       accentColor: "from-purple-600 via-pink-600 to-amber-500",
-      badge: "19 Dec • Open",
+      badge: "19 Dec • Closed",
+      isClosed: true,
       timingDetails: {
         reporting: "9:00 to 9:30 AM",
         startsAt: "11:00 AM (Pitching Starts)",
@@ -140,7 +141,8 @@ export const EVENT_CONFIG = {
       maxMembers: 2,
       icon: "Video",
       accentColor: "from-rose-500 via-fuchsia-500 to-amber-400",
-      badge: "Out of the Box • 19 Dec",
+      badge: "Out of the Box • Closed",
+      isClosed: true,
       isOutOfTheBox: true,
       timingDetails: {
         reporting: "9:00 AM to 9:30 AM (19 Dec)",
@@ -213,11 +215,11 @@ export const EVENT_CONFIG = {
     },
     {
       q: "Which competitions are open for registration?",
-      a: "Registrations are open for all 3 competitions — Hackathon, Ideathon, and Reel Making — for the event on 19 December!"
+      a: "Online registrations for all competitions — Hackathon, Ideathon, and Reel Making — are now closed. Already-registered teams can refer to their schedule and reporting times for 19 December."
     },
     {
       q: "Is registration still open for participants?",
-      a: "Yes! Registrations are open for Hackathon, Ideathon, and Reel Making for the event on 19 December. Register your team online now to secure your spot."
+      a: "No, all registrations for the 19 December event are now closed. Registered participants can view their ticket pass or contact the student coordinators for any assistance."
     },
     {
       q: "Are problem statements provided in advance?",

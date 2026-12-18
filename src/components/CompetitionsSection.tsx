@@ -25,7 +25,7 @@ export default function CompetitionsSection() {
             Choose Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-green-400">Competition</span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-gray-400">
-            Compete across our flagship arenas at <strong className="text-white">{EVENT_CONFIG.name}</strong> on <strong className="text-emerald-300">19 December</strong>! Registrations are open for Hackathon, Ideathon, and Reel Making.
+            Flagship arenas at <strong className="text-white">{EVENT_CONFIG.name}</strong> on <strong className="text-emerald-300">19 December</strong> — <span className="text-rose-300 font-semibold">online registrations for all competitions are now closed.</span>
           </p>
           <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs font-mono font-bold text-amber-300 shadow-lg">
             <span>⚡ Ideathon Topics: Released 5 Days Before on WhatsApp • Hackathon: At 10 AM Kickoff</span>
@@ -289,13 +289,19 @@ export default function CompetitionsSection() {
                     </div>
                   </div>
 
-                  <a
-                    href="#register"
-                    className="w-full py-3 px-4 rounded-xl text-xs font-bold text-black bg-gradient-to-r from-amber-400 via-rose-400 to-emerald-400 hover:opacity-95 shadow-lg shadow-amber-500/20 text-center flex items-center justify-center gap-1.5 transition-transform active:scale-95 font-mono"
-                  >
-                    <span>Register for Reel Making (₹150)</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
+                  {outOfTheBoxComp.isClosed ? (
+                    <span className="w-full py-3 px-4 rounded-xl text-xs font-bold text-rose-300 bg-rose-950/60 border border-rose-500/40 text-center flex items-center justify-center gap-1.5 font-mono cursor-not-allowed">
+                      <span>Registrations Closed</span>
+                    </span>
+                  ) : (
+                    <a
+                      href="#register"
+                      className="w-full py-3 px-4 rounded-xl text-xs font-bold text-black bg-gradient-to-r from-amber-400 via-rose-400 to-emerald-400 hover:opacity-95 shadow-lg shadow-amber-500/20 text-center flex items-center justify-center gap-1.5 transition-transform active:scale-95 font-mono"
+                    >
+                      <span>Register for Reel Making (₹150)</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
                 </div>
               </div>
 
